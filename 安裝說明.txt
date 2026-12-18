@@ -1,0 +1,13 @@
+進出貨登記手機 App（PWA）
+
+快速安裝：先用 HTTPS 網址發布本套件，再以手機瀏覽器開啟網址。
+- iPhone／iPad：使用 Safari → 分享 → 加入主畫面。
+- Android：使用 Chrome → ⋮ → 安裝應用程式／加到主畫面。
+- 平板／電腦：Chrome 或 Edge 網址列的安裝圖示，或直接用瀏覽器開啟。
+
+GitHub Pages 發布步驟、完整操作說明、備份還原流程請看 README.md。
+GitHub Pages 會在設定 Source 為 GitHub Actions 後，於推送 main 分支時自動發布。
+
+首次以 HTTPS 網址連線並完整載入後，App 才能離線使用。直接以 file:// 開啟 index.html 不會提供安裝或離線功能。
+
+資料與照片存在每台裝置的瀏覽器本機，不會跨裝置自動同步。請在「資料管理」下載 JSON 備份；清除瀏覽器資料或換機前先備份。備份檔含使用者資料，請勿放進公開 GitHub 儲存庫。

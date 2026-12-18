@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>進出貨登記</title>
+<meta name="claude:search" content="進出貨登記工具：出貨、進貨、庫房領貨按鈕式登記，自動記錄時間與照片，庫存計算、每月出貨圖片報表、年度統計與各公司需求估算，資料可備份匯入。">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2563eb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="進出貨"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f9;--fg:#1d2330;--card:#fff;--bd:#d9dde5;--ac:#2563eb;--mu:#6b7385}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141821;--fg:#e8ebf2;--card:#1d2330;--bd:#333b4d;--ac:#6ea0ff;--mu:#9aa3b5}}
+:root[data-theme=dark]{--bg:#141821;--fg:#e8ebf2;--card:#1d2330;--bd:#333b4d;--ac:#6ea0ff;--mu:#9aa3b5}
+*{box-sizing:border-box}html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0 auto;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif;padding:8px;max-width:760px;height:100%;display:flex;flex-direction:column;overflow:hidden}
+#v{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+nav{display:flex;gap:4px;margin-bottom:8px;flex:none}
+nav button{flex:1;min-width:0;padding:10px 2px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:10px;font-size:15px;white-space:nowrap}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--mu);margin:8px 0 2px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.r{display:flex;gap:6px;align-items:center;margin:6px 0}.r select{flex:2}.r input{flex:1;min-width:0}
+button.b{padding:10px 12px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:8px;font:inherit}
+button.p{width:100%;padding:14px;margin-top:12px;background:var(--ac);color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:600}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--bd);padding:6px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.l{font-size:13px;color:var(--mu);border-bottom:1px solid var(--bd);padding:6px 0;display:flex;gap:8px;align-items:center}.l div{flex:1}.l img{height:40px;border-radius:4px}
+#t{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:20px;display:none;z-index:9}
+img.out{max-width:100%;border:1px solid var(--bd);border-radius:8px}h3{margin:0 0 4px}
+.r>*{min-width:0}.r .b{flex:none;padding:10px 8px}input[type=file]{font-size:14px}td,th{padding:5px 4px}
+.mp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.mp button{padding:12px 0;font-size:17px}
+button.b.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+.tg{display:inline-block;padding:0 8px;border-radius:6px;background:var(--ac);color:#fff;font-size:12px}
+.tk td,.tk th{padding:3px 4px;line-height:1.25;font-size:clamp(12px,3.3vw,15px)}.tk tr[data-p]{cursor:pointer}
+label.b{display:inline-block;margin:0;color:var(--fg);font-size:inherit;padding:10px 12px;border:1px solid var(--bd);background:var(--bg);border-radius:8px;cursor:pointer}
+*{font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif!important;font-size:16px!important}
+h3,b,th{font-weight:700}h3{margin:0 0 6px}
+html,body{width:100%;min-width:320px}body{max-width:1440px;width:100%;height:100vh;height:100svh;overflow:hidden;overscroll-behavior:none}#v{overflow-anchor:none;overscroll-behavior:contain;scrollbar-gutter:stable;scroll-behavior:auto}#nav{width:100%;gap:clamp(4px,1vw,12px)}#nav button{min-height:46px;padding:10px 4px;touch-action:manipulation}.c,#v>*{min-width:0;max-width:100%}.r{flex-wrap:wrap}.r>select{flex:2 1 140px}.r>input:not([type=file]){flex:1 1 100px}.r>.b{min-height:44px;touch-action:manipulation}.r>.p{width:auto;flex:1 1 140px;min-width:0}.mp button{min-width:0;min-height:48px;padding:10px 2px;font-size:16px!important;white-space:nowrap;touch-action:manipulation}input,select,textarea{min-width:0;max-width:100%;font-size:16px!important}button{touch-action:manipulation}table{max-width:100%}
+@media(min-width:900px){body{padding:16px}#nav{gap:10px;margin-bottom:12px}#v{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;align-items:start;gap:14px}#v>.c{width:100%;margin:0}.c{padding:16px}#v>.c:has(#mpr),#v>.c:has(#yr),#v>.c:has(#iin),#v>.c:has(#mps),#v>.c:has(#mlog),#v>.c:has(#sc),#v>.c:has(#sp),#v>.c:has(#ss){grid-column:1/-1}}
+@media(min-width:1440px){body{padding:20px}#v{gap:18px}}
+@media(max-width:520px){body{padding:6px}nav{gap:3px}nav button{padding:8px 1px!important;min-height:44px;font-size:14px!important}.c{padding:10px;margin-bottom:8px}.r{gap:5px}.r .b{padding:8px 7px}.mp{gap:5px}.mp button{padding:8px 1px;font-size:13px!important;line-height:1.25}.l{align-items:flex-start}.l div{overflow-wrap:anywhere}}
+@media(max-height:520px) and (orientation:landscape){body{padding-top:4px;padding-bottom:4px}nav{margin-bottom:4px}nav button{min-height:38px;padding-top:5px;padding-bottom:5px}#v{scroll-padding-block:8px}}
+</style></head><body>
+<nav id="nav"></nav><div id="v"></div><div id="t"></div>
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const show=t=>t.replace('T',' ').replace(/-/g,'/');
+const DEF={co:['富采光電 N2廠','富采光電 N3廠','富采光電 N5廠','富采光電 N8廠','富采光電 S1廠','台星科','錼創','友達','精材','頎邦','日月光中壢廠'],pr:['Osram 1003W','Osram 2000W','Osram 2500W','USH-2000W','WEE 200W'],src:['資騰','AMIES'],rec:[]};
+let db;try{db=JSON.parse(localStorage.getItem('stk'))}catch(e){}db=db||JSON.parse(JSON.stringify(DEF));
+function save(){try{localStorage.setItem('stk',JSON.stringify(db));return true}catch(e){toast('儲存空間不足：請先備份並清理舊照片');return false}}
+function toast(m){const t=$('#t');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
+const TABS=[['reg','登記'],['stock','庫存'],['rep','報表'],['set','設定'],['data','資料管理']];
+let tab='reg',kind='out';
+$('#nav').innerHTML=TABS.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
+$('#nav').onclick=e=>{if(e.target.dataset.k){tab=e.target.dataset.k;render()}};
+const opts=(a,sel)=>a.map(x=>`<option${x===sel?' selected':''}>${esc(x)}</option>`).join('');
+const phw=()=>`<div class="ph" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;width:100%"><label class="b">📷 拍照<input class="f" type="file" accept="image/*" capture="environment" multiple hidden></label><label class="b">🖼 相簿／檔案<input class="f" type="file" accept="image/*" multiple hidden></label><span class="fn" style="color:var(--mu)"></span></div>`;
+const pickedFiles=b=>[...b.querySelectorAll('.f')].flatMap(x=>[...x.files]);
+const shrinkAll=async b=>Promise.all(pickedFiles(b).map(shrink));
+const photoList=x=>Array.isArray(x)?x:(x?[x]:[]);
+const photoHtml=x=>photoList(x).map(src=>`<img src="${src}">`).join('');
+const row=()=>{const sel=`<select class="p">${opts(db.pr)}</select>`,x=`<button type="button" class="b" data-x="1">✕</button>`,st='style="border-bottom:1px dashed var(--bd);padding-bottom:6px;margin-bottom:6px"';
+ if(kind==='cnt')return `<div class="it" ${st}><div class="r">${sel}<input class="q" type="number" min="0" inputmode="numeric" placeholder="實際數量"><input class="manual" placeholder="手動補充資料（選填）">${x}</div><div class="r">${phw()}</div></div>`;
+ return `<div class="it" ${st}><div class="r">${sel}<input class="q" type="number" min="1" inputmode="numeric" placeholder="數量"><button type="button" class="b" data-a="1">+1</button><button type="button" class="b" data-a="5">+5</button><button type="button" class="b" data-a="10">+10</button>${x}</div><div class="r">${kind==='pick'?'':`<input class="no" placeholder="此筆訂單號碼（選填，預設同上）">`}<input class="od" type="date" value="${now().slice(0,10)}"></div></div>`};
+const row0=()=>`<div class="r"><select class="p">${opts(db.pr)}</select><input class="q" type="number" min="1" inputmode="numeric" placeholder="數量"><button type="button" class="b" data-a="1">+1</button><button type="button" class="b" data-a="5">+5</button><button type="button" class="b" data-a="10">+10</button><button type="button" class="b" data-x="1">✕</button></div>`;
+const NAMES={out:'出貨',pick:'領貨（庫房拿貨）',in:'進貨',cnt:'盤點'};
+function form(k){
+ let h=`<div class="c"><div class="r">${['pick','out','in','cnt'].map(x=>`<button type="button" class="b" data-kind="${x}" style="flex:1;${x===k?'background:var(--ac);color:#fff;border-color:var(--ac)':''}">${NAMES[x].slice(0,2)}</button>`).join('')}</div><h3>${NAMES[k]}登記</h3>`;
+ if(k==='out')h+=`<label>公司</label><select id="co">${opts(db.co)}</select>`;
+ if(k==='in')h+=`<label>進出貨地點</label><select id="place">${opts(db.src)}</select>`;
+ h+=`<label>進貨庫房位置</label><input id="loc" value="${esc(localStorage.getItem('monthlyInboundLocation')||'聯華山莊')}" maxlength="40" placeholder="輸入庫房位置">`;
+ if(k!=='cnt'&&k!=='pick')h+=`<label>訂單號碼（整批預設）</label><input id="no">`;
+ if(k==='pick')h+=`<label>領貨日期</label><input id="od" type="date" value="${now().slice(0,10)}">`;
+ else if(k!=='cnt')h+=`<label>訂單日期（整批預設）</label><input id="od" type="date" value="${now().slice(0,10)}">`;
+ if(k==='cnt')h+=`<label>盤點日期</label><input id="cd" type="date" value="${now().slice(0,10)}">`;
+ if(k==='out')h+=`<label>送達時間</label><input id="dt" type="datetime-local" value="${now()}">`;
+ h+=`<label>貨物與數量</label><div id="items">${row()}</div><button type="button" class="b" id="add">＋ 新增貨物</button>`;
+ if(k==='out'||k==='pick')h+=`<label>拍照／相簿附圖</label><div id="ph">${phw()}</div>`;
+ h+=`<button class="p" id="go">送出登記（自動記錄時間）</button></div><div class="c" id="rc"></div>`;
+ return h}
+function recent(k){
+ const types=['pick','out','in','cnt'],a=db.rec.filter(r=>r.type===k).slice(-30).reverse();
+ return `<h3>最近紀錄</h3><div class="mp">${types.map(t=>`<button type="button" class="b${k===t?' on':''}" data-recent-kind="${t}">${NAMES[t].slice(0,2)}</button>`).join('')}</div>`+(a.map(r=>`<div class="l"><div><b>${NAMES[r.type].slice(0,2)}</b> ${show(r.t)} ${esc(r.co||r.place||r.src||'')} ${r.no?'#'+esc(r.no):''}${r.od?' ('+r.od+')':''}${r.loc?'<br>庫房：'+esc(r.loc):''}<br>${r.items.map(i=>esc(i.p)+(r.type==='cnt'?' 實盤'+i.q+'（差'+(i.d>0?'+':'')+i.d+'）'+(i.note?' '+esc(i.note):''):' ×'+i.q)).join('、')}${r.dt?'<br>送達 '+show(r.dt):''}</div>${photoHtml([...(photoList(r.ph)),...r.items.flatMap(i=>photoList(i.ph))])}<button class="b" data-del="${r.id}">刪</button></div>`).join('')||'<div class="l">尚無此類紀錄</div>')}
+function shrink(f){return new Promise(res=>{if(!f)return res('');const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const s=Math.min(1,640/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.6))};i.onerror=()=>res('');i.src=u})}
+function bindForm(k){
+ const it=$('#items');
+ $('#loc').onchange=()=>localStorage.setItem('monthlyInboundLocation',$('#loc').value.trim()||'聯華山莊');
+ it.onclick=e=>{const r=e.target.closest('.r');if(e.target.dataset.a){const q=r.querySelector('.q');q.value=(+q.value||0)+ +e.target.dataset.a}if(e.target.dataset.x&&it.children.length>1)e.target.closest('.it').remove()};
+ $('#add').onclick=()=>it.insertAdjacentHTML('beforeend',row());
+ $('#go').onclick=async()=>{if(await submitX(k))return;
+  const items=[...it.children].map(r=>({p:r.querySelector('.p').value,q:+r.querySelector('.q').value})).filter(i=>i.q>0);
+  if(!items.length)return toast('請輸入數量');
+  const ph=$('#ph')?await shrinkAll($('#ph')):[];
+  const r={id:Date.now(),type:k,t:now(),no:$('#no').value,loc:$('#loc').value.trim()||'聯華山莊',items};
+  if(k==='out'){r.co=$('#co').value;r.dt=$('#dt').value||r.t}
+  if(k==='in')r.place=$('#place').value;
+  if($('#od'))r.od=$('#od').value;
+  if(ph.length)r.ph=ph;
+  db.rec.push(r);if(!save()){db.rec.pop();return}
+  toast('已登記 '+show(r.t));render(true)};
+}
+function stockMap(){const m={};db.pr.forEach(p=>m[p]={in:0,pick:0,out:0,adj:0});const cm=now().slice(0,7);
+ db.rec.filter(r=>r.t.slice(0,7)===cm).forEach(r=>r.items.forEach(i=>{const t=r.type==='cnt'?'adj':r.type;(m[i.p]=m[i.p]||{in:0,pick:0,out:0,adj:0})[t]+=r.type==='cnt'?i.d:i.q}));return m}
+let selY=new Date().getFullYear(),selM=new Date().getMonth()+1;
+function mpHtml(){return `<div class="r"><button type="button" class="b" data-y="-1" style="padding:10px 18px">◀</button><b style="flex:1;text-align:center;font-size:22px">${selY} 年</b><button type="button" class="b" data-y="1" style="padding:10px 18px">▶</button></div><div class="mp">${[...Array(12)].map((_,i)=>`<button type="button" class="b${i+1===selM?' on':''}" data-m="${i+1}">${i+1}月</button>`).join('')}</div><p style="text-align:center;margin:8px 0 0;font-size:18px">目前選擇：<b>${selY} 年 ${selM} 月</b></p>`}
+function bindMp(box,cb){box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.y)selY+=+b.dataset.y;if(b.dataset.m)selM=+b.dataset.m;box.innerHTML=mpHtml();if(cb)cb()}}
+function monthLog(){const mk=selY+'-'+pad(selM),R=db.rec.filter(r=>r.t.slice(0,7)===mk),B={out:'出貨',pick:'領貨',in:'進貨',cnt:'盤點',adj:'調整'},P={};
+ R.forEach(r=>r.items.forEach(i=>{const o=P[i.p]=P[i.p]||{in:0,pick:0,out:0,d:0};if(r.type==='cnt')o.d+=i.d;else if(r.type==='adj')o.d+=i.q;else o[r.type]+=i.q}));
+ const rows=Object.keys(P).map(p=>[p,P[p].in,P[p].pick,P[p].out,(P[p].d>0?'+':'')+P[p].d]);
+ const it=r=>r.items.map(i=>esc(i.p)+(r.type==='cnt'?' 帳面'+i.s+'→實盤'+i.q:r.type==='adj'?' 調整'+i.q:' ×'+i.q)).join('、');
+ return `<h3 style="font-size:19px;margin:12px 0 6px;text-align:center">${selY} 年 ${selM} 月作業紀錄（${R.length} 筆）</h3>`+(R.length?tbl(['貨物','進貨','領貨','出貨','盤點差'],rows)+`<div style="margin-top:8px">${R.slice().reverse().map(r=>`<div class="l"><div><span class="tg">${B[r.type]}</span> ${show(r.t)} ${esc(r.co||r.place||r.src||'')} ${r.no?'#'+esc(r.no):''}${r.dt?'<br>送達 '+show(r.dt):''}<br>${it(r)}</div>${photoHtml([...(photoList(r.ph)),...r.items.flatMap(i=>photoList(i.ph))])}</div>`).join('')}</div>`:'<p style="text-align:center;color:var(--mu)">本月無紀錄</p>')}
+function opn(p){const r=db.rec.filter(r=>r.type==='cnt'&&r.items.some(i=>i.p===p)).sort((a,b)=>b.t.localeCompare(a.t)||b.id-a.id)[0];if(!r)return 0;const i=r.items.find(i=>i.p===p);return i.q}
+function remainingValue(opening,s){return opening+s.in-s.out}
+function cntList(){const a=db.rec.filter(r=>r.type==='cnt'||r.type==='adj').slice(-30).reverse();
+ return a.map(r=>`<div class="l"><div><b>${show(r.t)}</b>${r.items.map(i=>'<br>'+esc(i.p)+(r.type==='cnt'?'：帳面 '+i.s+' → 實盤 '+i.q+'（差 '+(i.d>0?'+':'')+i.d+'）'+(i.note?' '+esc(i.note):''):'：調整 '+(i.q>0?'+':'')+i.q)).join('')}</div>${photoHtml(r.items.flatMap(i=>photoList(i.ph)))}</div>`).join('')||'<div class="l">尚無盤點紀錄</div>'}
+async function submitX(k){
+ const rows=[...document.querySelectorAll('#items .it')];
+ if(k==='cnt'){const st=stockMap(),items=[];
+  for(const r of rows){const v=r.querySelector('.q').value,note=r.querySelector('.manual').value;if(v===''&&!note)continue;const p=r.querySelector('.p').value,z=st[p]||{in:0,pick:0,out:0,adj:0},s=z.in+z.adj-z.out,a=v===''?s:+v;
+   items.push({p,q:a,s,d:a-s,note,ph:await shrinkAll(r)});if(st[p])st[p].adj+=a-s}
+  if(!items.length){toast('請輸入實際數量');return true}
+  const rec={id:Date.now(),type:'cnt',t:($('#cd').value||now().slice(0,10))+'T'+now().slice(11),loc:$('#loc').value.trim()||'聯華山莊',items};db.rec.push(rec);if(!save())db.rec.pop();else{toast('已盤點 '+show(rec.t));render(true)}return true}
+ const base={no:$('#no')?.value||'',od:$('#od')?.value||''},g={};
+ rows.forEach(r=>{const q=+r.querySelector('.q').value;if(q>0){const no=r.querySelector('.no')?.value||base.no,od=r.querySelector('.od').value||base.od,key=no+'|'+od;(g[key]=g[key]||{no,od,items:[]}).items.push({p:r.querySelector('.p').value,q})}});
+ const gs=Object.values(g);if(!gs.length){toast('請輸入數量');return true}
+ const ph=$('#ph')?await shrinkAll($('#ph')):[],id=Date.now(),n=db.rec.length;
+ gs.forEach((x,i)=>{const stamp=now(),r={id:id+i,type:k,t:k==='pick'&&x.od?x.od+'T'+stamp.slice(11):stamp,no:k==='pick'?'':x.no,od:x.od,loc:$('#loc').value.trim()||'聯華山莊',items:x.items};if(k==='out'){r.co=$('#co').value;r.dt=$('#dt').value||r.t}if(k==='in')r.place=$('#place').value;if(ph.length&&i===0)r.ph=ph;db.rec.push(r)});
+ if(!save()){db.rec.length=n;return true}
+ toast('已登記 '+gs.length+' 筆');render(true);return true}
+function stockView(){
+ const m=stockMap();
+ let h=`<div class="c"><h3>庫房庫存</h3><p style="color:var(--mu);font-size:13px;margin:0 0 6px">上月底（原始）取最近一次盤點的實盤數量；庫存＝上月底（原始）；剩餘數量＝庫存＋進貨－出貨。</p><div class="tw"><table class="tk"><tr><th>貨物</th><th>上月底<br>(原始)</th><th>庫存</th><th>進貨</th><th>出貨</th><th>剩餘數量</th></tr>`;
+ for(const p in m){const s=m[p],opening=opn(p),remaining=remainingValue(opening,s);h+=`<tr data-p="${esc(p)}"><td>${esc(p)}</td><td>${opening}</td><td><b style="font-size:17px">${opening}</b></td><td>${s.in}</td><td>${s.out}</td><td>${remaining}</td></tr>`}
+ h+=`</table></div><div class="r" style="margin-top:8px"><select id="ap">${opts(Object.keys(m))}</select><input id="aq" type="number" inputmode="numeric" placeholder="實際庫存"><button type="button" class="b" id="ag">調整</button></div></div><div class="c"><h3>盤點紀錄</h3>${cntList()}<button class="b" id="gc" style="width:100%;margin-top:8px">前往登記盤點</button></div><div class="c"><h3>每月作業紀錄</h3><div id="mps">${mpHtml()}</div><div id="mlog">${monthLog()}</div></div>`;
+ return h}
+function agg(f){const m={};db.rec.filter(r=>r.type==='out'&&f((r.dt||r.t))).forEach(r=>r.items.forEach(i=>{const k=r.co+'|'+i.p;m[k]=(m[k]||0)+i.q}));return m}
+function matrix(m,cols){const cos=[...new Set([...db.co,...Object.keys(m).map(k=>k.split('|')[0])])];
+ const rows=cos.map(c=>{const v=cols.map(p=>m[c+'|'+p]||0);return[c,...v,v.reduce((a,b)=>a+b,0)]}).filter(r=>r[r.length-1]>0);
+ const tot=cols.map((p,i)=>rows.reduce((a,r)=>a+r[i+1],0));rows.push(['合計',...tot,tot.reduce((a,b)=>a+b,0)]);return rows}
+const tbl=(hd,rows)=>`<div class="tw"><table><tr>${hd.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+function drawImg(title,hd,rows){
+ const c=document.createElement('canvas'),W=Math.max(900,hd.length*120+120),H=90+(rows.length+1)*36+20;c.width=W;c.height=H;const g=c.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#111';g.font='bold 16px sans-serif';g.fillText(title,20,40);
+ g.font='16px sans-serif';g.fillStyle='#666';g.fillText('產生時間 '+show(now()),20,64);
+ const cw=(W-40-200)/(hd.length-1);g.font='16px sans-serif';
+ [hd,...rows].forEach((r,y)=>{const Y=80+y*36;if(y===0){g.fillStyle='#e8eefc';g.fillRect(20,Y,W-40,36)}
+  g.fillStyle='#111';g.font=(y===0||r[0]==='合計'?'bold ':'')+'16px sans-serif';
+  r.forEach((x,i)=>{g.textAlign=i?'right':'left';g.fillText(String(x),i?20+200+cw*i-8:28,Y+24)});
+  g.strokeStyle='#ccc';g.beginPath();g.moveTo(20,Y+36);g.lineTo(W-20,Y+36);g.stroke()});
+ g.textAlign='left';return c.toDataURL('image/png')}
+function repView(){
+ const d=new Date(),mo=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+ return `<div class="c"><h3>每月報表</h3><div id="mpr">${mpHtml()}</div><p style="font-size:13px;color:var(--mu);margin:8px 0 0">依附圖輸出 A4 橫式範本；進貨、出貨、領貨與盤點都列入登記。領貨與盤點明細列於備註，領貨不影響剩餘數量，盤點實盤數同步更新剩餘數量。貨物庫房位置列固定 20 格填入「聯華／山莊」。PDF 與圖片使用相同版型。</p><div class="r"><button class="p" id="mpdf" style="flex:1">輸出 PDF</button><button class="p" id="mpng" style="flex:1">輸出圖片</button></div><div id="mout"></div></div>
+ <div class="c"><h3>年度實際送貨與需求估算</h3><input type="number" id="yr" value="${d.getFullYear()}"><button class="p" id="yg">產生年報</button><div id="yout"></div></div>
+ <div class="c"><h3>進貨統計（當年）</h3><div id="iin"></div></div>`}
+function yearDetail(y){
+ const R=db.rec.filter(r=>r.type!=='adj'&&(r.dt||r.t).slice(0,4)===y),M=[...Array(12)].map((_,i)=>y+'-'+pad(i+1)),mk=r=>(r.dt||r.t).slice(0,7);
+ const S=(ty,m,f)=>R.filter(r=>r.type===ty&&mk(r)===m&&(!f||f(r))).reduce((a,r)=>a+r.items.reduce((b,i)=>b+i.q,0),0);
+ const SP=(m,p)=>R.filter(r=>r.type==='out'&&mk(r)===m).reduce((a,r)=>a+r.items.filter(i=>i.p===p).reduce((b,i)=>b+i.q,0),0);
+ const tot=rows=>['合計',...rows[0].slice(1).map((_,i)=>rows.reduce((a,r)=>a+r[i+1],0))];
+ const mh=['月份',...M.map((_,i)=>(i+1)+'月'),'全年'],wt=v=>[...v,v.reduce((a,b)=>a+b,0)];
+ const t1=['進貨','領貨','出貨'].map((n,j)=>[n,...wt(M.map(m=>S(['in','pick','out'][j],m)))]);
+ const cos=[...new Set(R.filter(r=>r.type==='out').map(r=>r.co))];
+ const t2=cos.map(c=>[c,...wt(M.map(m=>S('out',m,r=>r.co===c)))]);if(t2.length)t2.push(tot(t2));
+ const t3=db.pr.map(p=>[p,...wt(M.map(m=>SP(m,p)))]).filter(r=>r[13]>0);if(t3.length)t3.push(tot(t3));
+ const L=R.filter(r=>r.type==='out').sort((a,b)=>(a.dt||a.t)<(b.dt||b.t)?-1:1).map(r=>[show(r.dt||r.t),r.co,r.no||'-',r.od||'-',r.items.map(i=>i.p+'×'+i.q).join('、')]);
+ return `<br><b>逐月進貨 / 領貨 / 出貨</b>${tbl(mh,t1)}<br><b>各公司逐月出貨</b>${t2.length?tbl(mh,t2):'<p>無資料</p>'}<br><b>各貨物逐月出貨</b>${t3.length?tbl(mh,t3):'<p>無資料</p>'}<br><b>全年出貨明細（${L.length} 筆）</b>${L.length?tbl(['送達時間','公司','訂單號碼','訂單日期','貨物'],L):'<p>無資料</p>'}`}
+function monthlyPages(mo){
+ const dateOf=r=>r.type==="out"?(r.dt||r.t).slice(0,10):r.type==="in"?(r.od||r.t).slice(0,10):r.t.slice(0,10),timeOf=r=>(r.type==="out"?(r.dt||r.t):r.t).slice(11,16),R=db.rec.filter(r=>(r.type==="in"||r.type==="out"||r.type==="pick"||r.type==="cnt")&&dateOf(r).slice(0,7)===mo).sort((a,b)=>(dateOf(a)+timeOf(a)).localeCompare(dateOf(b)+timeOf(b))||(a.id||0)-(b.id||0)),products=[...db.pr];if(!products.includes("備品"))products.push("備品");
+ const chunks=R.length?Array.from({length:Math.ceil(R.length/20)},(_,i)=>R.slice(i*20,i*20+20)):[[]],start={};
+ products.forEach(p=>{const cs=db.rec.filter(r=>r.type==="cnt"&&r.t.slice(0,7)<mo&&r.items.some(i=>i.p===p)).sort((a,b)=>b.t.localeCompare(a.t)||b.id-a.id);start[p]=cs.length?cs[0].items.find(i=>i.p===p).q:0});
+ const balance={...start},balanceRows=[];
+ R.forEach(r=>{if(r.type==="cnt")r.items.forEach(i=>{balance[i.p]=i.q});else if(r.type==="in"||r.type==="out")for(const p of products)balance[p]+=r.items.filter(i=>i.p===p).reduce((z,i)=>z+(r.type==="in"?i.q:-i.q),0);balanceRows.push({...balance})});
+ return chunks.map((records,i)=>drawMonthlyTemplate(mo,records,products,i*20,balanceRows));
+}
+function drawMonthlyTemplate(mo,records,products,pageOffset,balanceRows){
+ const W=2338,H=1653,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+ g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#111";g.strokeStyle="#111";g.lineWidth=1.8;
+ const x=56,y=99,tw=2212,desc=186,cw=(tw-desc)/20,hh=[67,36,101,122,401,399,231],yy=[y];hh.forEach(v=>yy.push(yy[yy.length-1]+v));
+ const line=(x1,y1,x2,y2,w=1.8)=>{g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+ const rect=(x1,y1,w,h,lw=1.8)=>{g.lineWidth=lw;g.strokeRect(x1,y1,w,h)};
+ const wrap=(value,max,font)=>{g.font=font;const out=[];String(value==null?"":value).split("\n").forEach(part=>{let t="";for(const ch of Array.from(part)){if(t&&g.measureText(t+ch).width>max){out.push(t);t=ch}else t+=ch}out.push(t||"")});return out};
+ const text=(value,x1,y1,w,h,size=18,bold=false,vertical=false)=>{if(value==null||value==="")return;g.save();g.fillStyle="#111";g.textAlign="center";g.textBaseline="middle";const font=(bold?"700 ":"400 ")+size+"px system-ui, 'Noto Sans TC', 'PingFang TC', sans-serif";
+  if(vertical){g.translate(x1+w/2,y1+h/2);g.rotate(-Math.PI/2);g.font=font;g.fillText(String(value),0,0,h-8);g.restore();return}
+  const lines=wrap(value,w-8,font),lh=size*1.2,n=Math.max(1,Math.floor((h-6)/lh)),visible=lines.slice(0,n),sy=y1+h/2-(visible.length-1)*lh/2;g.font=font;visible.forEach((v,i)=>g.fillText(v,x1+w/2,sy+i*lh,w-8));g.restore()};
+ const slots=Array.from({length:20},(_,i)=>records[i]||null),labels=["日期/時間","編號","貨物庫房位置","進出貨地點"];
+ for(let r=0;r<4;r++){rect(x,yy[r],tw,hh[r]);line(x+desc,yy[r],x+desc,yy[r+1]);for(let i=1;i<20;i++)line(x+desc+i*cw,yy[r],x+desc+i*cw,yy[r+1]);text(labels[r],x,yy[r],desc,hh[r],r===0?22:20,true);
+  slots.forEach((record,i)=>{let val=r===2?"聯華\n山莊":"";if(record){const dt=record.type==="out"?(record.dt||record.t):record.t,day=record.type==="in"&&record.od?record.od:dt.slice(0,10);if(r===0)val=day.slice(5,10).replace("-","/")+"\n"+dt.slice(11,16);if(r===1)val=String(pageOffset+i+1);if(r===3&&record.type==="in")val=record.place||record.src||"";if(r===3&&record.type==="out")val=record.co||""}text(val,x+desc+i*cw,yy[r],cw,hh[r],r===1?18:18,r===1)})}
+ const bx=x,by=yy[4],cat=25,brand=45,prod=55,io=desc-cat-brand-prod,detailH=hh[4],pairH=detailH/(products.length*2),brandX=bx+cat,prodX=brandX+brand,ioX=prodX+prod,dayX=x+desc;
+ line(bx,by,bx,by+detailH);line(bx+cat,by,bx+cat,by+detailH);line(brandX+brand,by,brandX+brand,by+detailH);line(prodX+prod,by,prodX+prod,by+detailH);line(ioX,by,ioX,by+detailH);
+ for(let i=0;i<=20;i++)line(dayX+i*cw,by,dayX+i*cw,by+detailH);line(bx,by,bx+tw,by);line(bx,by+detailH,bx+tw,by+detailH);
+ for(let i=1;i<products.length*2;i++){const ry=by+i*pairH;if(i%2===1)line(ioX,ry,bx+tw,ry);else{const pi=i/2-1,ci=i/2;line(prodX,ry,bx+tw,ry);if(brandOf(products[pi])!==brandOf(products[ci]))line(brandX,ry,bx+tw,ry)}}
+ text("品項",bx,by,cat,detailH,17,true,true);
+ products.forEach((p,pi)=>{const ry=by+pi*2*pairH;text(p,prodX,ry,prod,2*pairH,16,true);text(brandOf(p),brandX,ry,brand,2*pairH,15,true,true);text("進貨",ioX,ry,io,pairH,15,true);text("出貨",ioX,ry+pairH,io,pairH,15,true);
+  slots.forEach((record,di)=>{if(!record||(record.type!=="in"&&record.type!=="out"))return;const val=record.items.filter(i=>i.p===p).reduce((a,i)=>a+i.q,0);if(val)text(String(val),dayX+di*cw,ry+(record.type==="in"?0:pairH),cw,pairH,18,true)})});
+ const sy=yy[5],sh=hh[5],rowH=sh/products.length,brandX2=bx+cat,prodX2=brandX2+brand,prodW=desc-cat-brand,daysX2=bx+desc;
+ line(bx,sy,bx,sy+sh);line(bx+cat,sy,bx+cat,sy+sh);line(brandX2+brand,sy,brandX2+brand,sy+sh);for(let i=0;i<=20;i++)line(daysX2+i*cw,sy,daysX2+i*cw,sy+sh);line(bx,sy,bx+tw,sy);line(bx,sy+sh,bx+tw,sy+sh);
+ for(let i=1;i<products.length;i++){const ry=sy+i*rowH;line(prodX2,ry,bx+tw,ry);if(brandOf(products[i-1])!==brandOf(products[i]))line(brandX2,ry,bx+tw,ry)}
+ text("剩餘",bx,sy,cat,sh,17,true,true);
+ products.forEach((p,pi)=>{const ry=sy+pi*rowH;text(p,prodX2,ry,prodW,rowH,16,true);text(brandOf(p),brandX2,ry,brand,rowH,15,true,true);slots.forEach((record,di)=>{if(record)text(String(balanceRows[pageOffset+di]?.[p]??0),daysX2+di*cw,ry,cw,rowH,19,true)})});
+ const ny=yy[6],nh=hh[6];rect(x,ny,tw,nh);line(x+desc,ny,x+desc,ny+nh);for(let i=1;i<20;i++)line(x+desc+i*cw,ny,x+desc+i*cw,ny+nh);text("備註",x,ny,desc,nh,20,true);
+ slots.forEach((record,i)=>{if(record){const notes=record.items.map(it=>it.note).filter(Boolean),extra=record.type==="pick"?record.items.map(it=>"領貨 "+it.p+"×"+it.q):record.type==="cnt"?record.items.map(it=>"盤點 "+it.p+" 實盤"+it.q):[];text([...new Set([...extra,...notes])].join("\n"),x+desc+i*cw,ny,cw,nh,15,false)}});
+ return c;
+}
+function brandOf(p){if(p==="備品")return"備品";if(/^osram/i.test(p))return"Osram";if(/^wee/i.test(p))return"WEE";if(/^ush/i.test(p))return"USH";return"其他"}
+function saveBlob(blob,name){const a=document.createElement("a"),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+function pdfFromCanvases(canvases){const enc=new TextEncoder(),parts=[],offsets=[],append=b=>{const u=typeof b==="string"?enc.encode(b):b;parts.push(u);offsets.total=(offsets.total||0)+u.length};
+ const obj=(id,body)=>{offsets[id]=offsets.total||0;append(id+" 0 obj\n");body.forEach(append);append("\nendobj\n")};
+ append("%PDF-1.4\n");const kids=canvases.map((_,i)=>(3+i*3)+" 0 R").join(" ");obj(1,["<< /Type /Catalog /Pages 2 0 R >>"]);obj(2,["<< /Type /Pages /Kids ["+kids+"] /Count "+canvases.length+" >>"]);
+ canvases.forEach((c,i)=>{const pid=3+i*3,cid=pid+1,iid=pid+2,data=c.toDataURL("image/jpeg",.94).split(",")[1],bin=atob(data),jpg=new Uint8Array(bin.length);for(let j=0;j<bin.length;j++)jpg[j]=bin.charCodeAt(j);
+  obj(pid,["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 "+iid+" 0 R >> >> /Contents "+cid+" 0 R >>"]);
+  const stream="q\n841.89 0 0 595.28 0 0 cm\n/Im0 Do\nQ\n";obj(cid,["<< /Length "+stream.length+" >>\nstream\n",stream,"endstream"]);
+  obj(iid,["<< /Type /XObject /Subtype /Image /Width "+c.width+" /Height "+c.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>\nstream\n",jpg,"\nendstream"])});
+ const xref=offsets.total||0;append("xref\n0 "+offsets.length+"\n0000000000 65535 f \n");for(let i=1;i<offsets.length;i++)append(String(offsets[i]).padStart(10,"0")+" 00000 n \n");append("trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF");return new Blob(parts,{type:"application/pdf"})}
+function bindMonthlyExports(){const make=()=>monthlyPages(selY+"-"+pad(selM)),base=()=>"進出貨月報-"+selY+pad(selM);
+ $("#mpdf").onclick=()=>{try{saveBlob(pdfFromCanvases(make()),base()+".pdf");toast("A4 月報 PDF 已輸出")}catch(e){toast("PDF 輸出失敗，請再試一次")}};
+ $("#mpng").onclick=()=>{try{const cs=make(),name=base();$("#mout").innerHTML=cs.map((c,i)=>{const url=c.toDataURL("image/png"),page=cs.length>1?"-第"+(i+1)+"頁":"";return "<div style='margin-top:12px'><p style='margin:6px 0'><a class='b' download='"+name+page+".png' href='"+url+"'>下載圖片"+(cs.length>1?" 第"+(i+1)+"頁":"")+"</a></p><img class='out' style='width:100%;max-width:none' src='"+url+"' alt='月報第"+(i+1)+"頁'></div>"}).join("");toast("A4 月報圖片已產生")}catch(e){toast("圖片輸出失敗，請再試一次")}}}
+
+function bindRep(){bindMp($('#mpr'));bindMonthlyExports();
+ $('#yg').onclick=()=>{const y=$('#yr').value,m=agg(t=>t.slice(0,4)===y),rows=matrix(m,db.pr);
+  const mons={};db.rec.filter(r=>r.type==='out'&&(r.dt||r.t).slice(0,4)===y).forEach(r=>{(mons[r.co]=mons[r.co]||new Set()).add((r.dt||r.t).slice(0,7))});
+  const est=rows.filter(r=>r[0]!=='合計').map(r=>{const n=(mons[r[0]]||new Set()).size||1;return[r[0],...r.slice(1,-1).map(v=>Math.round(v/n*10)/10),Math.round(r[r.length-1]/n*10)/10]});
+  const hd=['公司',...db.pr,'合計'];
+  const url=drawImg(y+' 年度實際送貨',hd,rows);
+  $('#yout').innerHTML=`<b>全年實際送貨</b>${tbl(hd,rows)}<br><b>每月平均需求估算（依有出貨月份）</b>${tbl(hd,est)}${yearDetail(y)}<p style="font-size:13px;color:var(--mu)">年報圖片（長按儲存）</p><img class="out" src="${url}">`};
+ const y=$('#yr').value,ins={};db.rec.filter(r=>r.type==='in'&&r.t.slice(0,4)===y).forEach(r=>r.items.forEach(i=>{const k=(r.place||r.src||'')+'|'+i.p;ins[k]=(ins[k]||0)+i.q}));
+ const rs=Object.keys(ins).map(k=>[...k.split('|'),ins[k]]);$('#iin').innerHTML=rs.length?tbl(['進出貨地點','貨物','數量'],rs):'尚無進貨紀錄'}
+function setView(){return `<div class="c"><h3>清單設定（一行一項）</h3><p style="font-size:13px;color:var(--mu);margin:0">公司、貨物、進出貨地點都在這裡統一設定，登記時只需用選的。</p><label>公司</label><textarea id="sc" rows="6">${esc(db.co.join('\n'))}</textarea><label>貨物</label><textarea id="sp" rows="5">${esc(db.pr.join('\n'))}</textarea><label>進出貨地點</label><textarea id="ss" rows="3">${esc(db.src.join('\n'))}</textarea><button class="p" id="sv">儲存設定</button></div>
+ `}
+function bindSet(){
+ const ls=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
+ $('#sv').onclick=()=>{db.co=ls('#sc');db.pr=ls('#sp');db.src=ls('#ss');save()&&toast('設定已儲存')};
+ 
+ }
+const fmtKB=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
+function dataView(){const ph=db.rec.filter(r=>r.ph).length;
+ return `<div class="c"><h3>資料概況</h3><p style="margin:0">紀錄 ${db.rec.length} 筆（含照片 ${ph} 張）<br>公司 ${db.co.length}、貨物 ${db.pr.length}、地點 ${db.src.length}<br>資料大小約 ${fmtKB(JSON.stringify(db).length)}<br>上次備份：${db.lb?show(db.lb):'尚未備份'}</p></div>
+ <div class="c"><h3>備份</h3><p style="font-size:13px;color:var(--mu);margin:0">包含全部紀錄、照片與設定。</p><button class="p" id="dl" style="margin-top:8px">下載完整備份檔（.json）</button><button class="b" id="ex" style="width:100%;margin-top:8px">或產生備份文字（手動複製）</button></div>
+ <div class="c"><h3>還原</h3><label>選擇備份檔</label><input type="file" id="rf" accept=".json,application/json"><label>或貼上備份文字</label><textarea id="bk" rows="5"></textarea><button class="p" id="rs">覆蓋還原（取代現有全部資料）</button><button class="b" id="mg2" style="width:100%;margin-top:8px">合併匯入（保留現有，補上沒有的紀錄）</button></div>
+ <div class="c"><h3>清除</h3><button class="b" id="clr" style="width:100%">清除全部資料</button></div>`}
+function armed(b,t,fn){if(b.dataset.arm){b.dataset.arm='';return fn()}b.dataset.arm=1;const o=b.textContent;b.textContent='再按一次確認：'+t;setTimeout(()=>{b.dataset.arm='';b.textContent=o},3500)}
+async function readSrc(){const f=$('#rf').files[0];const t=f?await f.text():$('#bk').value;try{const d=JSON.parse(t);if(!Array.isArray(d.rec)||!Array.isArray(d.co)||!Array.isArray(d.pr))throw 0;return d}catch(e){toast('備份內容格式不正確');return null}}
+function bindData(){
+ $('#dl').onclick=async()=>{let dn=null;try{dn=await window.claude.use('downloads')}catch(e){}
+  const d=new Date(),name=`stock-backup-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`;
+  db.lb=now();save();
+  if(!dn){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('備份完成');render()}catch(e){$('#bk').value=JSON.stringify(db);toast('已產生備份文字，請複製保存')}return}
+  try{await dn.save({filename:name,data:JSON.stringify(db)});toast('備份完成');render()}catch(e){if(e&&e.code==='declined')toast('已取消');else{$('#bk').value=JSON.stringify(db);toast('下載失敗，已產生備份文字，請複製')}}};
+ $('#ex').onclick=()=>{db.lb=now();save();$('#bk').value=JSON.stringify(db);$('#bk').select();toast('請複製全部文字並保存')};
+ $('#rs').onclick=e=>armed(e.currentTarget,'覆蓋',async()=>{const d=await readSrc();if(!d)return;const old=db;db=Object.assign({src:[]},d);if(!save()){db=old;return}toast('已還原 '+db.rec.length+' 筆');render()});
+ $('#mg2').onclick=e=>armed(e.currentTarget,'合併',async()=>{const d=await readSrc();if(!d)return;const ids=new Set(db.rec.map(r=>r.id));let n=0;d.rec.forEach(r=>{if(!ids.has(r.id)){db.rec.push(r);n++}});db.rec.sort((a,b)=>a.id-b.id);['co','pr','src'].forEach(k=>(d[k]||[]).forEach(x=>{if(!db[k].includes(x))db[k].push(x)}));save();toast('已合併，新增 '+n+' 筆');render()});
+ $('#clr').onclick=e=>armed(e.currentTarget,'清除全部',()=>{db=JSON.parse(JSON.stringify(DEF));save();toast('已清除');render()})}
+function render(keepScroll=false){
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===tab));
+ const v=$('#v'),oldScroll=v.scrollTop;if(!keepScroll)v.scrollTop=0;
+ if(tab==='reg'){v.innerHTML=form(kind);$('#rc').innerHTML=recent(kind);bindForm(kind);document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;render()});
+  $('#rc').onclick=e=>{const f=e.target.closest('[data-recent-kind]');if(f){const y=v.scrollTop;$('#rc').innerHTML=recent(f.dataset.recentKind);v.scrollTop=y;return}if(e.target.dataset.del&&confirmDel(e.target)){db.rec=db.rec.filter(r=>r.id!=e.target.dataset.del);save();render(true)}}
+ else if(tab==='stock'){v.innerHTML=stockView();
+  $('#gc').onclick=()=>{tab='reg';kind='cnt';render()};bindMp($('#mps'),()=>{$('#mlog').innerHTML=monthLog()});
+  document.querySelectorAll('.tk tr[data-p]').forEach(r=>r.onclick=()=>{$('#ap').value=r.dataset.p});
+  $('#ag').onclick=()=>{const p=$('#ap').value,q=$('#aq').value;if(q==='')return toast('請輸入實際庫存數量');const s=stockMap()[p],d=+q-(s.in+s.adj);if(!d)return toast('與目前庫存相同');db.rec.push({id:Date.now(),type:'adj',t:now(),items:[{p,q:d}]});save();toast('已調整 '+p+' → '+q);render(true)};const _unused=()=>{const p=$('#ap').value,q=$('#aq').value;if(q==='')return toast('請輸入實際數量');const s=stockMap()[p],cur=s.in+s.adj;
+   db.rec.push({id:Date.now(),type:'adj',t:now(),items:[{p,q:+q-cur}]});save();toast('已調整');render(true)}}
+ else if(tab==='rep'){v.innerHTML=repView();bindRep()}
+ else if(tab==='data'){v.innerHTML=dataView();bindData()}
+ else{v.innerHTML=setView();bindSet()}
+ if(keepScroll)requestAnimationFrame(()=>{v.scrollTop=oldScroll})}
+function confirmDel(b){if(b.dataset.arm){return true}b.dataset.arm=1;b.textContent='確定刪？';setTimeout(()=>{b.dataset.arm='';b.textContent='刪'},3000);return false}
+$('#v').addEventListener('change',e=>{if(e.target.classList.contains('f')){const b=e.target.closest('.ph'),files=pickedFiles(b);b.querySelector('.fn').textContent=files.length?'已選 '+files.length+' 張照片':''}});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
