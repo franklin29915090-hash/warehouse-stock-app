@@ -251,7 +251,7 @@ function render(keepScroll=false){
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===tab));
  const v=$('#v'),oldScroll=v.scrollTop;if(!keepScroll)v.scrollTop=0;
  if(tab==='reg'){v.innerHTML=form(kind);$('#rc').innerHTML=recent(kind);bindForm(kind);document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;render()});
-  $('#rc').onclick=e=>{const f=e.target.closest('[data-recent-kind]');if(f){const y=v.scrollTop;$('#rc').innerHTML=recent(f.dataset.recentKind);v.scrollTop=y;return}if(e.target.dataset.del&&confirmDel(e.target)){db.rec=db.rec.filter(r=>r.id!=e.target.dataset.del);save();render(true)}}
+  $('#rc').onclick=e=>{const f=e.target.closest('[data-recent-kind]');if(f){const y=v.scrollTop;$('#rc').innerHTML=recent(f.dataset.recentKind);v.scrollTop=y;return}if(e.target.dataset.del&&confirmDel(e.target)){db.rec=db.rec.filter(r=>r.id!=e.target.dataset.del);save();render(true)}}}
  else if(tab==='stock'){v.innerHTML=stockView();
   $('#gc').onclick=()=>{tab='reg';kind='cnt';render()};bindMp($('#mps'),()=>{$('#mlog').innerHTML=monthLog()});
   document.querySelectorAll('.tk tr[data-p]').forEach(r=>r.onclick=()=>{$('#ap').value=r.dataset.p});
